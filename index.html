@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nadine Allan — Creative Tech & AI Portfolio</title>
+  <style>
+    :root {
+      --bg: #fbfbff;
+      --fg: #13131a;
+      --muted: #56576c;
+      --card: rgba(255,255,255,0.9);
+      --shadow: rgba(19,19,26,0.12);
+      --accentA: #c38bff;
+      --accentB: #87f3ff;
+      --accentC: #ffb7cc;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      color: var(--fg);
+      background: radial-gradient(1400px 700px at 20% -10%, rgba(195,139,255,0.45), transparent 58%),
+                  radial-gradient(900px 520px at 88% 20%, rgba(135,243,255,0.45), transparent 55%),
+                  radial-gradient(800px 900px at 50% 105%, rgba(255,183,204,0.35), transparent 55%),
+                  var(--bg);
+    }
+
+    .shell {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 28px 18px 60px;
+    }
+
+    .top {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+
+    .name {
+      margin: 0;
+      font-size: clamp(24px, 4vw, 42px);
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+    }
+
+    .tagline {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.5;
+      max-width: 70ch;
+    }
+
+    .meta {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .pill {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.7);
+      box-shadow: 0 6px 22px var(--shadow);
+      border: 1px solid rgba(255,255,255,0.55);
+      backdrop-filter: blur(10px);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 14px;
+    }
+
+    .card {
+      grid-column: span 12;
+      background: linear-gradient(135deg, rgba(255,255,255,0.94), rgba(255,255,255,0.82));
+      box-shadow: 0 10px 40px var(--shadow);
+      border: 1px solid rgba(255,255,255,0.6);
+      border-radius: 18px;
+      padding: 18px 18px 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card:before {
+      content: "";
+      position: absolute;
+      inset: -50px;
+      background: radial-gradient(300px 200px at 10% 20%, rgba(195,139,255,0.4), transparent 60%),
+                  radial-gradient(250px 240px at 85% 10%, rgba(135,243,255,0.4), transparent 60%),
+                  radial-gradient(260px 260px at 70% 95%, rgba(255,183,204,0.35), transparent 55%);
+      filter: blur(6px);
+      opacity: 0.8;
+      pointer-events: none;
+      transform: translateZ(0);
+    }
+
+    .card > * { position: relative; }
+
+    .card h2 {
+      margin: 0;
+      font-size: 18px;
+      letter-spacing: -0.01em;
+    }
+
+    .card .role {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .card .summary {
+      margin: 10px 0 0;
+      line-height: 1.6;
+    }
+
+    .card .links {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .link {
+      font-size: 13px;
+      color: var(--fg);
+      text-decoration: none;
+      padding: 7px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(19,19,26,0.18);
+      background: rgba(255,255,255,0.6);
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      box-shadow: 0 8px 24px rgba(19,19,26,0.06);
+    }
+
+    .link:focus-visible {
+      outline: 3px solid rgba(135,243,255,0.8);
+      outline-offset: 3px;
+    }
+
+    .link small {
+      color: var(--muted);
+    }
+
+    .footer {
+      margin-top: 16px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    @media (min-width: 760px) {
+      .card { grid-column: span 6; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="top">
+      <h1 class="name">Nadine Allan</h1>
+      <p class="tagline">Creative technologist and coder. I build browser-based experiments, installation-ready interfaces, and playful ML sketches that keep the technology visible.</p>
+      <div class="meta">
+        <span class="pill">Lisbon · Europe/Lisbon</span>
+        <span class="pill">Creative Tech & AI</span>
+        <span class="pill">p5.js · ml5.js · JavaScript</span>
+      </div>
+    </header>
+
+    <main>
+      <section>
+        <p class="footer">This is a polished draft portfolio. Each project card includes a clean summary and the repository link. Shareable via GitHub Pages.</p>
+      </section>
+
+      <section>
+        <div class="grid" id="grid"></div>
+      </section>
+
+      <section class="footer">
+        <p>Want the summaries as a document? Copy from the repo’s <code>summaries.md</code> file or save this page as PDF.</p>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const projects = [
+      {
+        title: 'BiclaNet AI Demo',
+        role: 'Operator dashboard + AI routes pod flows',
+        summary: 'A demo “smart bike pod” dashboard: login, operator view, route forecasting, and builder steps for apps/pods.',
+        stack: 'JavaScript · static pages',
+        repo: 'https://github.com/naydino/biclanet-ai-demo',
+        demo: 'https://naydino.github.io/biclanet-ai-demo/'
+      },
+      {
+        title: 'Quilt — a patient viewer',
+        role: 'Interactive generative artwork',
+        summary: 'A p5.js “viewer” that stitches patterns into a calming digital quilt. Built as a generative art experiment.',
+        stack: 'p5.js',
+        repo: 'https://github.com/naydino/Quilt-a-patient-viewer'
+      },
+      {
+        title: 'echo-garden',
+        role: 'Installation-ready word wall',
+        summary: 'An interactive word wall concept for installation: text as architecture, with emergent layout and behaviours.',
+        stack: 'JavaScript / p5.js style',
+        repo: 'https://github.com/naydino/echo-garden'
+      },
+      {
+        title: 'faca-chover (ML collage)',
+        role: 'p5.js + ml5.js collage experiment',
+        summary: 'A machine-learning collage sketch that blends physical cutouts with algorithmic perception. “Training data” as collage material.',
+        stack: 'p5.js · ml5.js',
+        repo: 'https://github.com/naydino/faca-chover-ML-collage'
+      },
+      {
+        title: 'wipe-to-wonder',
+        role: 'Interactive poster',
+        summary: 'A 90s-inspired interactive poster. Swipe/drag reveals an image beneath glitter. Built as a playful UI interaction study.',
+        stack: 'p5.js',
+        repo: 'https://github.com/naydino/wipe-to-wonder'
+      },
+      {
+        title: 'Offline-Myths',
+        role: 'p5.js WEBGL sketch',
+        summary: 'A WEBGL sketch about relinking authenticity without erasing history. Visual storytelling through shader-like abstraction.',
+        stack: 'p5.js WEBGL',
+        repo: 'https://github.com/naydino/Offline-Myths'
+      },
+      {
+        title: 'letters-become-the-sea',
+        role: 'Text art + slider controls',
+        summary: 'A text-based generative boat silhouette with sliders for composition. Typography as an ocean.',
+        stack: 'p5.js',
+        repo: 'https://github.com/naydino/letters-become-the-sea'
+      }
+    ];
+
+    const grid = document.getElementById('grid');
+    for (const p of projects) {
+      grid.insertAdjacentHTML('beforeend', `
+        <article class="card">
+          <h2>${p.title}</h2>
+          <p class="role">${p.role} · ${p.stack}</p>
+          <p class="summary">${p.summary}</p>
+          <div class="links">
+            <a class="link" href="${p.repo}">Repo <small>→</small></a>
+            ${p.demo ? `<a class="link" href="${p.demo}">Live demo <small>→</small></a>` : ''}
+          </div>
+        </article>
+      `);
+    }
+  </script>
+</body>
+</html>
